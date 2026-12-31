@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launchpad Planner (demo)</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;line-height:1.5}
+label{display:block;margin:.5rem 0} input{padding:.4rem;width:12rem}
+table{border-collapse:collapse;width:100%} td,th{border:1px solid #ccc;padding:.35rem;text-align:right}
+.warn{background:#fff3cd;padding:.75rem;border-radius:.5rem}
+</style></head><body>
+<h1>Token Launchpad Planner</h1>
+<p class="warn"><strong>Demo planner only.</strong> No wallet, no deployment, no real token.
+Unaudited/testnet contracts — see README. Not financial advice.</p>
+<label>Total supply <input id="supply" type="number" value="1000000000"></label>
+<label>Price (USD) <input id="price" type="number" step="0.0001" value="0.01"></label>
+<label>Team % (12m cliff, 36m vesting) <input id="team" type="number" value="15"></label>
+<label>Investors % (6m cliff, 24m vesting, 10% TGE) <input id="investors" type="number" value="20"></label>
+<label>Liquidity % (100% TGE) <input id="liquidity" type="number" value="15"></label>
+<label>Ecosystem % (48m vesting) <input id="ecosystem" type="number" value="20"></label>
+<p>Public sale gets the remainder. Allocations must sum to 100%.</p>
+<button id="run">Calculate</button>
+<p id="summary" role="status"></p>
+<canvas id="chart" width="900" height="260" aria-label="Circulating supply chart"></canvas>
+<table><thead><tr><th>Month</th><th>Circulating</th><th>% supply</th><th>Market cap</th><th>FDV</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<script src="app.js"></script>
+</body></html>
